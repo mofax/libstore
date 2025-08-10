@@ -1,0 +1,15 @@
+{
+  "name": "libstore",
+  "version": "0.0.0",
+  "module": "./src/lib.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "arktype": "^2.1.20"
+  }
+}
