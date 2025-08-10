@@ -1,11 +1,11 @@
-import { model, indexes, connect, collection } from "./lib";
+import { model, collection } from "./lib";
 import { type } from "arktype";
 
 const users = model({
     name: 'users',
     pk: "id",
     columns: type({ id: "bigint", name: "string", email: "string", age: "number?", address: "string?" }),
-    indexes: [indexes.unique("email")],
+    indexes: [['name'], ['email', 'unique']],
 });
 
 const posts = model({
@@ -13,7 +13,7 @@ const posts = model({
     pk: "id",
     columns: type({ id: "bigint", title: "string", content: "string", authorId: "bigint" }),
     fks: { author: ["authorId", "users.id"] },
-    indexes: [indexes.index("authorId")],
+    indexes: [['authorId']],
 });
 
 const comments = model({
@@ -21,10 +21,10 @@ const comments = model({
     pk: "id",
     columns: type({ id: "bigint", content: "string", authorId: "bigint", postId: "bigint" }),
     fks: { author: ["authorId", "users.id"], post: ["postId", "posts.id"] },
-    indexes: [indexes.index(["authorId", "postId"])],
+    indexes: [["authorId"], ["postId"]],
 });
 
-const lc = collection({
+const lc = collection('dbone', {
     users,
     posts,
     comments,
